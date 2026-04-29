@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Stack — FaceAI</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tech.css') }}">
+</head>
+<body>
+
+<nav>
+  <a href="{{ url_for('home') }}" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24" fill="white">
+        <path d="M12 2C9.38 2 7 3.56 7 6c0 1.65 1.09 3.06 2.64 3.7C8.62 10.7 8 12.28 8 14c0 2.76 1.79 5.1 4.29 5.8.44.12.71.12 1.42 0C16.21 19.1 18 16.76 18 14c0-1.72-.62-3.3-1.64-4.3C17.91 9.06 19 7.65 19 6c0-2.44-2.38-4-7-4z"/>
+      </svg>
+    </div>
+    <span class="nav-logo-name">FaceAI</span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="{{ url_for('home') }}">Home</a></li>
+    <li><a href="{{ url_for('about') }}">About</a></li>
+    <li><a href="{{ url_for('tech') }}" class="active">Tech Stack</a></li>
+    <li><a href="{{ url_for('team') }}">Team</a></li>
+    <li><a href="{{ url_for('analyze') }}">Analyze</a></li>
+  </ul>
+
+  </nav>
+<div class="page-banner">
+  <div class="page-banner-label">Technical Architecture</div>
+  <h1>The Stack Behind FaceAI</h1>
+  <p>A carefully chosen combination of modern web technologies and cutting-edge AI frameworks enabling real-time facial attribute analysis.</p>
+</div>
+
+<!-- Frontend -->
+<section>
+  <div class="inner">
+    <div class="category-header reveal">
+      <div class="category-label"><div class="category-dot" style="background:#3B82F6"></div><span class="category-tag" style="color:#3B82F6">Frontend</span></div>
+      <div class="category-title">User Interface &amp; Experience</div>
+      <p class="category-desc">Clean, responsive interfaces built with vanilla web technologies and specialized visualization libraries.</p>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-card reveal" style="background:#EFF6FF;"><div class="tech-card-icon">🌐</div><div class="tech-card-name">HTML5</div><div class="tech-card-desc">Semantic markup with accessibility-first structure for all analysis interfaces.</div><div class="tech-card-badge" style="background:#DBEAFE;color:#1D4ED8">v5</div></div>
+      <div class="tech-card reveal" style="background:#F0FDF4;animation-delay:0.08s"><div class="tech-card-icon">🎨</div><div class="tech-card-name">CSS3</div><div class="tech-card-desc">Custom animations, glassmorphism effects, and responsive grid layouts.</div><div class="tech-card-badge" style="background:#DCFCE7;color:#15803D">Flexbox+Grid</div></div>
+      <div class="tech-card reveal" style="background:#FEFCE8;animation-delay:0.16s"><div class="tech-card-icon">⚡</div><div class="tech-card-name">JavaScript</div><div class="tech-card-desc">Vanilla ES6+ for DOM interactions, form validation, and API calls.</div><div class="tech-card-badge" style="background:#FEF9C3;color:#A16207">ES2022</div></div>
+      <div class="tech-card reveal" style="background:#FFF7ED;animation-delay:0.24s"><div class="tech-card-icon">📊</div><div class="tech-card-name">Chart.js</div><div class="tech-card-desc">Interactive confidence bar charts and probability distribution visualizations.</div><div class="tech-card-badge" style="background:#FFEDD5;color:#C2410C">v4.x</div></div>
+      <div class="tech-card reveal" style="background:#F5F3FF;animation-delay:0.32s"><div class="tech-card-icon">🎬</div><div class="tech-card-name">Lottie</div><div class="tech-card-desc">Smooth vector animations for loading states, success feedback, and transitions.</div><div class="tech-card-badge" style="background:#EDE9FE;color:#7C3AED">Web</div></div>
+      <div class="tech-card reveal" style="background:#ECFEFF;animation-delay:0.40s"><div class="tech-card-icon">📱</div><div class="tech-card-name">Responsive Design</div><div class="tech-card-desc">Mobile-first approach with fluid grids and media query breakpoints.</div><div class="tech-card-badge" style="background:#CFFAFE;color:#0E7490">Mobile-first</div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="separator">
+
+<!-- Backend -->
+<section>
+  <div class="inner">
+    <div class="category-header reveal">
+      <div class="category-label"><div class="category-dot" style="background:#8B5CF6"></div><span class="category-tag" style="color:#8B5CF6">Backend</span></div>
+      <div class="category-title">Server &amp; API Layer</div>
+      <p class="category-desc">Python-powered REST API with session management and image processing pipeline.</p>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-card reveal" style="background:#F5F3FF;"><div class="tech-card-icon">🐍</div><div class="tech-card-name">Python</div><div class="tech-card-desc">Core language for all server-side logic, model integration, and data processing.</div><div class="tech-card-badge" style="background:#EDE9FE;color:#7C3AED">3.10+</div></div>
+      <div class="tech-card reveal" style="background:#FEF2F2;animation-delay:0.1s"><div class="tech-card-icon">🌶️</div><div class="tech-card-name">Flask</div><div class="tech-card-desc">Lightweight WSGI framework for REST API endpoints and session management.</div><div class="tech-card-badge" style="background:#FEE2E2;color:#B91C1C">v3.x</div></div>
+      <div class="tech-card reveal" style="background:#ECFDF5;animation-delay:0.2s"><div class="tech-card-icon">🔗</div><div class="tech-card-name">REST API</div><div class="tech-card-desc">JSON endpoints for image upload, analysis trigger, and result retrieval.</div><div class="tech-card-badge" style="background:#D1FAE5;color:#065F46">JSON</div></div>
+      <div class="tech-card reveal" style="background:#EFF6FF;animation-delay:0.3s"><div class="tech-card-icon">🔐</div><div class="tech-card-name">Session Management</div><div class="tech-card-desc">Flask-Session for secure user authentication tokens and state persistence.</div><div class="tech-card-badge" style="background:#DBEAFE;color:#1D4ED8">JWT</div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="separator">
+
+<!-- AI Model -->
+<section>
+  <div class="inner">
+    <div class="category-header reveal">
+      <div class="category-label"><div class="category-dot" style="background:#10B981"></div><span class="category-tag" style="color:#10B981">AI Model</span></div>
+      <div class="category-title">Deep Learning &amp; Analysis</div>
+      <p class="category-desc">State-of-the-art facial recognition and demographic classification powered by Meta's DeepFace framework.</p>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-card reveal" style="background:#ECFDF5;"><div class="tech-card-icon">🧠</div><div class="tech-card-name">Meta DeepFace</div><div class="tech-card-desc">Lightweight face recognition and analysis framework wrapping multiple deep models.</div><div class="tech-card-badge" style="background:#D1FAE5;color:#065F46">v0.0.x</div></div>
+      <div class="tech-card reveal" style="background:#FFF7ED;animation-delay:0.1s"><div class="tech-card-icon">🔢</div><div class="tech-card-name">CNN Classifier</div><div class="tech-card-desc">Custom convolutional layers trained on demographic datasets for attribute prediction.</div><div class="tech-card-badge" style="background:#FFEDD5;color:#C2410C">TF/Keras</div></div>
+      <div class="tech-card reveal" style="background:#EEF2FF;animation-delay:0.2s"><div class="tech-card-icon">📐</div><div class="tech-card-name">Softmax Layer</div><div class="tech-card-desc">Output layer converting CNN logits to probability distributions across demographic classes.</div><div class="tech-card-badge" style="background:#E0E7FF;color:#4338CA">Multiclass</div></div>
+      <div class="tech-card reveal" style="background:#F5F3FF;animation-delay:0.3s"><div class="tech-card-icon">🎯</div><div class="tech-card-name">Feature Embeddings</div><div class="tech-card-desc">512-dimensional vector representations encoding facial geometry for classification.</div><div class="tech-card-badge" style="background:#EDE9FE;color:#7C3AED">512-d</div></div>
+      <div class="tech-card reveal" style="background:#FEF2F2;animation-delay:0.4s"><div class="tech-card-icon">📦</div><div class="tech-card-name">OpenCV</div><div class="tech-card-desc">Image preprocessing, face detection, and pixel normalization pipeline.</div><div class="tech-card-badge" style="background:#FEE2E2;color:#B91C1C">cv2</div></div>
+      <div class="tech-card reveal" style="background:#ECFEFF;animation-delay:0.5s"><div class="tech-card-icon">📄</div><div class="tech-card-name">PDF Generation</div><div class="tech-card-desc">ReportLab to generate structured analysis reports with charts and annotations.</div><div class="tech-card-badge" style="background:#CFFAFE;color:#0E7490">ReportLab</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Pipeline diagram -->
+<section class="pipeline-section">
+  <div class="inner">
+    <div class="pipeline-card reveal">
+      <div class="pipeline-title">System Pipeline</div>
+      <div class="pipeline-flow">
+        <div class="pipeline-node"><div class="pipeline-node-box"><div class="pipeline-node-icon">👤</div><div class="pipeline-node-label">User</div></div></div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-node"><div class="pipeline-node-box"><div class="pipeline-node-icon">🌶️</div><div class="pipeline-node-label">Flask API</div></div></div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-node"><div class="pipeline-node-box"><div class="pipeline-node-icon">🧠</div><div class="pipeline-node-label">DeepFace</div></div></div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-node"><div class="pipeline-node-box"><div class="pipeline-node-icon">🔢</div><div class="pipeline-node-label">CNN Model</div></div></div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-node"><div class="pipeline-node-box"><div class="pipeline-node-icon">📊</div><div class="pipeline-node-label">Chart.js</div></div></div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-node"><div class="pipeline-node-box"><div class="pipeline-node-icon">📄</div><div class="pipeline-node-label">PDF Report</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">FaceAI — Research Platform</div>
+  <div class="footer-copy">© 2024 Academic Research Project. Not for commercial use.</div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/nav.js') }}"></script>
+<script>
+  document.querySelectorAll('.reveal').forEach(function(el){
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(e,i){ if(e.isIntersecting) setTimeout(function(){e.target.classList.add('visible');},i*40); });
+    },{threshold:0.1}).observe(el);
+  });
+</script>
+</body>
+</html>

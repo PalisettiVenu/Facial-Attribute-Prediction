@@ -1,0 +1,227 @@
+/* --- IMPORTS --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* --- VARIABLES --- */
+:root {
+    --bg-color: #f8fafc;        /* Very light cool gray */
+    --card-bg: #ffffff;
+    --primary: #4f46e5;         /* Indigo 600 */
+    --primary-hover: #4338ca;   /* Indigo 700 */
+    --text-main: #1e293b;       /* Slate 800 */
+    --text-muted: #64748b;      /* Slate 500 */
+    --border-color: #e2e8f0;    /* Slate 200 */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+    --radius: 12px;
+}
+
+/* --- RESET & BASE --- */
+* { box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 50px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px; /* Tighter width for better reading */
+    margin-top: 60px;
+    padding: 0 20px;
+}
+
+/* --- HEADER --- */
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 20px;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-top: 8px;
+}
+
+/* --- DASHBOARD GRID --- */
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Exact 50/50 split */
+    gap: 30px;
+    align-items: start; /* Prevents weird stretching */
+}
+
+/* --- CARDS --- */
+.card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 30px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+    min-height: 500px; /* Force equal minimum height */
+    display: flex;
+    flex-direction: column;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-main);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.card-icon {
+    width: 8px; height: 8px;
+    background-color: var(--primary);
+    border-radius: 50%;
+}
+
+/* --- UPLOAD SECTION (Fixed Alignment) --- */
+.upload-wrapper {
+    flex-grow: 1; /* Fills available space */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.upload-area {
+    border: 2px dashed var(--border-color);
+    border-radius: var(--radius);
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center horizontally */
+    justify-content: center; /* Center vertically */
+    height: 100%;
+    min-height: 300px;
+}
+
+.upload-area:hover {
+    border-color: var(--primary);
+    background: #eff6ff;
+}
+
+/* Lottie Container */
+.lottie-box {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.upload-text-main { font-weight: 600; color: var(--text-main); margin-bottom: 4px; }
+.upload-text-sub { font-size: 0.85rem; color: var(--text-muted); }
+
+/* --- RESULTS SECTION --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 Equal Columns */
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-box {
+    background: #f1f5f9;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid transparent;
+}
+
+/* Colored borders for formal separation */
+.stat-box.purple { border-bottom: 3px solid #7c3aed; }
+.stat-box.blue   { border-bottom: 3px solid #2563eb; }
+.stat-box.green  { border-bottom: 3px solid #059669; }
+
+.stat-label { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; margin-bottom: 5px; }
+.stat-value { font-size: 1.1rem; font-weight: 700; color: var(--text-main); }
+
+/* Chart Container */
+.chart-container {
+    position: relative;
+    height: 220px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+/* --- BUTTONS --- */
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 14px;
+    width: 100%;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: auto; /* Pushes button to bottom of card */
+}
+
+.btn-primary:hover { background-color: var(--primary-hover); }
+
+/* View Toggle Buttons */
+.view-toggles {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+.btn-toggle {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+.btn-toggle.active {
+    background: var(--text-main);
+    color: white;
+    border-color: var(--text-main);
+}
+
+/* --- IMAGE PREVIEW --- */
+#preview-container {
+    display: none;
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 20px;
+    border: 1px solid var(--border-color);
+}
+#main-image { width: 100%; display: block; }

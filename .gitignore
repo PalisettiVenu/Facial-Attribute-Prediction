@@ -1,0 +1,10 @@
+.venv/
+venv/
+__pycache__/
+.idea/
+*.log
+*.csv
+*.h5
+*.pkl
+*.pdf
+*.docx

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FaceAI — Automated Race Prediction & Facial Attribute Analysis</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="{{ url_for('home') }}" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24" fill="white">
+        <path d="M12 2C9.38 2 7 3.56 7 6c0 1.65 1.09 3.06 2.64 3.7C8.62 10.7 8 12.28 8 14c0 2.76 1.79 5.1 4.29 5.8.44.12.71.12 1.42 0C16.21 19.1 18 16.76 18 14c0-1.72-.62-3.3-1.64-4.3C17.91 9.06 19 7.65 19 6c0-2.44-2.38-4-7-4z"/>
+      </svg>
+    </div>
+    <span class="nav-logo-name">FaceAI</span>
+  </a>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="{{ url_for('home') }}">Home</a></li>
+    <li><a href="{{ url_for('about') }}">About</a></li>
+    <li><a href="{{ url_for('tech') }}">Tech Stack</a></li>
+    <li><a href="{{ url_for('team') }}">Team</a></li>
+    <li><a href="{{ url_for('analyze') }}">Analyze</a></li>
+  </ul>
+
+  </nav>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-blob hb1"></div>
+    <div class="hero-blob hb2"></div>
+    <div class="hero-blob hb3"></div>
+  </div>
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-badge"><div class="hero-badge-dot"></div><span>Powered by Meta DeepFace</span></div>
+      <h1 class="hero-title">Automated<br><span>Race Prediction</span></h1>
+      <div class="hero-sub-title">&amp; Facial Attribute Analysis</div>
+      <p class="hero-desc">Deep neural network architecture that extracts facial embeddings, classifies demographic attributes, and generates confidence-based visualizations with detailed PDF reports.</p>
+      <div class="hero-buttons">
+        <a href="{{ url_for('analyze') }}" class="btn-hero-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          Try Analysis
+        </a>
+        <a href="{{ url_for('about') }}" class="btn-hero-secondary">Learn More</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">97<span>%</span></div><div class="stat-label">Accuracy Rate</div></div>
+        <div class="stat"><div class="stat-num">8<span>+</span></div><div class="stat-label">Attributes Detected</div></div>
+        <div class="stat"><div class="stat-num">&lt;2<span>s</span></div><div class="stat-label">Analysis Time</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="face-card">
+        <div class="face-card-label">LIVE ANALYSIS</div>
+        <svg class="face-svg" viewBox="0 0 200 200" fill="none">
+          <defs><radialGradient id="faceGrad" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f3e8ff"/><stop offset="100%" stop-color="#e0e7ff"/></radialGradient></defs>
+          <ellipse cx="100" cy="108" rx="52" ry="64" fill="url(#faceGrad)" stroke="#c7d2fe" stroke-width="1.5"/>
+          <path d="M50 90 C50 55 80 36 100 36 C120 36 150 55 150 90" fill="#6366F1" opacity="0.8"/>
+          <ellipse cx="50" cy="108" rx="8" ry="12" fill="#fde8d8"/><ellipse cx="150" cy="108" rx="8" ry="12" fill="#fde8d8"/>
+          <ellipse cx="83" cy="100" rx="9" ry="10" fill="white"/><ellipse cx="117" cy="100" rx="9" ry="10" fill="white"/>
+          <circle cx="85" cy="101" r="5" fill="#6366F1"/><circle cx="119" cy="101" r="5" fill="#6366F1"/>
+          <circle cx="87" cy="99" r="2" fill="white"/><circle cx="121" cy="99" r="2" fill="white"/>
+          <path d="M74 90 Q83 86 92 90" stroke="#374151" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M108 90 Q117 86 126 90" stroke="#374151" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M100 108 L96 122 Q100 126 104 122 Z" fill="rgba(0,0,0,0.06)" stroke="#c4b5fd" stroke-width="1"/>
+          <path d="M87 137 Q100 147 113 137" stroke="#e879a0" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <rect x="50" y="36" width="100" height="136" fill="none" stroke="#6366F1" stroke-width="1" stroke-dasharray="4 4" rx="52"/>
+          <circle cx="83" cy="90" r="2.5" fill="#6366F1" opacity="0.7"/>
+          <circle cx="117" cy="90" r="2.5" fill="#6366F1" opacity="0.7"/>
+          <circle cx="100" cy="78" r="2.5" fill="#8B5CF6" opacity="0.7"/>
+        </svg>
+        <div class="metric-pills">
+          <div class="metric-pill"><span class="metric-pill-label">Confidence</span><div class="metric-pill-bar"><div class="metric-pill-fill" style="width:94%;background:linear-gradient(90deg,#6366F1,#8B5CF6)"></div></div><span class="metric-pill-val">94%</span></div>
+          <div class="metric-pill"><span class="metric-pill-label">Age estimate</span><div class="metric-pill-bar"><div class="metric-pill-fill" style="width:78%;background:linear-gradient(90deg,#60a5fa,#6366F1)"></div></div><span class="metric-pill-val">26–32</span></div>
+          <div class="metric-pill"><span class="metric-pill-label">Embeddings</span><div class="metric-pill-bar"><div class="metric-pill-fill" style="width:88%;background:linear-gradient(90deg,#a78bfa,#c4b5fd)"></div></div><span class="metric-pill-val">512-d</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-bg">
+  <div class="section-header reveal">
+    <div class="section-label">Capabilities</div>
+    <h2 class="section-title">Powered by deep neural intelligence</h2>
+    <p class="section-sub">Three core capabilities working in tandem to deliver precise facial analysis</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <div class="feature-icon-wrap" style="background:#EEF2FF;"><svg viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+      <div class="feature-title">DeepFace Neural Architecture</div>
+      <p class="feature-desc">Meta's state-of-the-art deep learning framework processes facial images through multi-layered convolutional networks for high-accuracy attribute recognition.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon-wrap" style="background:#F5F3FF;"><svg viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+      <div class="feature-title">Facial Geometry & Embedding Extraction</div>
+      <p class="feature-desc">Extracts 512-dimensional facial embeddings capturing micro-geometry, landmark positions, and texture features for robust demographic classification.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon-wrap" style="background:#ECFEFF;"><svg viewBox="0 0 24 24" fill="none" stroke="#0891B2" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <div class="feature-title">Confidence-Based Visualization</div>
+      <p class="feature-desc">Interactive probability distributions with Chart.js display softmax confidence scores across all predicted classes, plus exportable PDF reports.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="workflow-section">
+  <div class="section-header reveal">
+    <div class="section-label">Pipeline</div>
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-sub">Four precise steps from raw image to annotated demographic insight</p>
+  </div>
+  <div class="workflow-steps">
+    <div class="workflow-step reveal"><div class="step-num">1</div><div class="step-title">Upload Image</div><p class="step-desc">Submit a facial photograph through the secure web interface</p></div>
+    <div class="workflow-step reveal"><div class="step-num">2</div><div class="step-title">Feature Extraction</div><p class="step-desc">Meta DeepFace extracts 512-d embeddings and facial geometry</p></div>
+    <div class="workflow-step reveal"><div class="step-num">3</div><div class="step-title">CNN Classification</div><p class="step-desc">Custom CNN with softmax outputs predicts demographic attributes</p></div>
+    <div class="workflow-step reveal"><div class="step-num">4</div><div class="step-title">Report & Charts</div><p class="step-desc">Interactive confidence visualizations and downloadable PDF report</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">FaceAI — Research Platform</div>
+  <div class="footer-copy">© 2024 Academic Research Project. Not for commercial use.</div>
+</footer>
+<script src="{{ url_for('static', filename='js/nav.js') }}"></script>
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+</body>
+</html>

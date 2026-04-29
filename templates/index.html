@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioScan Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Race Prediction</h1>
+            <div class="subtitle">Biometric Profiling & Geometry Analysis System</div>
+        </header>
+
+        <div class="dashboard">
+            
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon"></div>
+                    <div class="card-title">Input Source</div>
+                </div>
+
+                <div class="upload-wrapper">
+                    <div id="upload-area" class="upload-area">
+                        
+                        <div class="lottie-box">
+                            <lottie-player 
+                                src="{{ url_for('static', filename='assets/face_scan.json') }}" 
+                                background="transparent" 
+                                speed="1" 
+                                style="width: 100%; height: 100%;" 
+                                loop 
+                                autoplay>
+                            </lottie-player>
+                        </div>
+                        
+                        <div class="upload-text-main">Click or Drop Image Here</div>
+                        <div class="upload-text-sub">Supports JPG, PNG, WEBP</div>
+                        <input type="file" id="file-input" hidden accept="image/*">
+                    </div>
+
+                    <div id="preview-container">
+                        <img id="main-image" src="" alt="Analyzed Face">
+                        <div class="view-toggles">
+                            <button id="btn-orig" class="btn-toggle" onclick="switchView('original')">Original</button>
+                            <button id="btn-mesh" class="btn-toggle active" onclick="switchView('mesh')">3D Mesh</button>
+                        </div>
+                    </div>
+
+                    <div id="loading" style="display:none; text-align:center; margin-top:20px; color:#4f46e5; font-weight:600;">
+                        Processing Biometric Data...
+                    </div>
+                </div>
+            </div>
+
+            <div id="result-panel" class="card" style="display:none;">
+                <div class="card-header">
+                    <div class="card-icon"></div>
+                    <div class="card-title">Analysis Report</div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-box purple">
+                        <div class="stat-label">Demographic</div>
+                        <div id="val-race" class="stat-value">-</div>
+                    </div>
+                    <div class="stat-box blue">
+                        <div class="stat-label">Gender</div>
+                        <div id="val-gender" class="stat-value">-</div>
+                    </div>
+                    <div class="stat-box green">
+                        <div class="stat-label">Age Estimate</div>
+                        <div id="val-age" class="stat-value">-</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="raceChart"></canvas>
+                </div>
+
+                <button id="btn-download" class="btn-primary" onclick="downloadReport()">
+                    Download Official PDF Report
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    
+    <script>
+        // Chart Config
+        const originalRenderChart = renderChart;
+        renderChart = function(raceData) {
+            const ctx = document.getElementById('raceChart').getContext('2d');
+            const sortedEntries = Object.entries(raceData).sort((a, b) => b[1] - a[1]);
+            const labels = sortedEntries.map(e => e[0]);
+            const values = sortedEntries.map(e => e[1]);
+
+            let gradient = ctx.createLinearGradient(0, 0, 300, 0);
+            gradient.addColorStop(0, '#4f46e5'); 
+            gradient.addColorStop(1, '#818cf8'); 
+
+            if (raceChart) raceChart.destroy();
+
+            raceChart = new Chart(ctx, {
+                type: 'bar', 
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Confidence',
+                        data: values,
+                        backgroundColor: gradient,
+                        borderRadius: 4, 
+                        barThickness: 25
+                    }]
+                },
+                options: {
+                    indexAxis: 'y', 
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { display: false, max: 100 },
+                        y: {
+                            grid: { display: false },
+                            ticks: { color: '#475569', font: { family: "'Inter', sans-serif", weight: '500', size: 11 } }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { enabled: true }
+                    }
+                },
+                plugins: [{
+                    id: 'customLabels',
+                    afterDatasetsDraw: function(chart) {
+                        var ctx = chart.ctx;
+                        chart.data.datasets.forEach(function(dataset, i) {
+                            var meta = chart.getDatasetMeta(i);
+                            meta.data.forEach(function(bar, index) {
+                                var data = dataset.data[index];
+                                if(data > 1) {
+                                    ctx.fillStyle = '#64748b';
+                                    ctx.font = 'bold 10px Inter';
+                                    ctx.textAlign = 'left';
+                                    ctx.fillText(data.toFixed(1) + '%', bar.x + 6, bar.y + 4);
+                                }
+                            });
+                        });
+                    }
+                }]
+            });
+        }
+    </script>
+</body>
+</html>
